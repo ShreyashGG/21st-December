@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Beginning ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --pink: #e99ab3;
+    --deep: #bd607e;
+    --cream: #fff9f5;
+    --text: #754c59;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, #fff5f5, #fce5eb, #fff8f0);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    position: relative;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear 0.8s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating decorations */
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatUp linear infinite;
+    opacity: 0.65;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.7; }
+    100% {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Common card */
+
+.card {
+    width: 100%;
+    max-width: 570px;
+    padding: 45px 30px;
+    background: rgba(255,255,255,0.78);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 60px rgba(190,105,130,0.13);
+    position: relative;
+    z-index: 2;
+}
+
+/* Welcome screen */
+
+.small-heading {
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: var(--deep);
+}
+
+.main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 10vw, 75px);
+    color: var(--deep);
+    margin: 20px 0 5px;
+    font-weight: normal;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #946b79;
+}
+
+.heart-icon {
+    font-size: 65px;
+    margin: 20px 0;
+    display: inline-block;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.2); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.13); }
+}
+
+.date {
+    margin: 22px 0;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #a77787;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, #e8a0b5, #c96e8c);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    box-shadow: 0 8px 22px rgba(200,105,137,0.25);
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(200,105,137,0.35);
+}
+
+/* Game screen */
+
+.game-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    margin: 15px 0;
+    color: var(--deep);
+}
+
+.game-area {
+    height: 300px;
+    width: 100%;
+    background: linear-gradient(145deg, #fff0f4, #fff9f3);
+    border: 1px dashed #e7a9ba;
+    border-radius: 20px;
+    margin: 25px 0 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.game-heart {
+    position: absolute;
+    font-size: 34px;
+    border: none;
+    background: transparent;
+    animation: heartPop 0.7s ease-in-out infinite alternate;
+    filter: drop-shadow(0 3px 5px #e8a0b577);
+}
+
+@keyframes heartPop {
+    from { transform: scale(0.85) rotate(-10deg); }
+    to { transform: scale(1.15) rotate(10deg); }
+}
+
+.score {
+    font-size: 14px;
+    margin: 12px;
+    color: var(--deep);
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    border-radius: 20px;
+    background: #f4dce4;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ed9eb8, #c96e8c);
+    transition: width 0.3s;
+}
+
+/* Envelope screen */
+
+.envelope-wrapper {
+    margin: 35px auto;
+    width: 230px;
+    height: 155px;
+    position: relative;
+    cursor: pointer;
+    perspective: 700px;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background: #e8a6b9;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #c67a943c;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #f2bdcc;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope::after {
+    content: '❤️';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 35px;
+    z-index: 4;
+}
+
+.envelope.open::after {
+    opacity: 0;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d98da5;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+}
+
+.letter {
+    display: none;
+    max-width: 650px;
+    width: 100%;
+    background: #fffdf9;
+    padding: 42px 35px;
+    border-radius: 8px;
+    border: 1px solid #f0d9d9;
+    box-shadow: 0 15px 55px #a9677b29;
+    text-align: left;
+    position: relative;
+    z-index: 5;
+    animation: letterReveal 1s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+@keyframes letterReveal {
+    from { opacity: 0; transform: translateY(35px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    font-weight: normal;
+    text-align: center;
+    color: var(--deep);
+    margin-bottom: 25px;
+}
+
+.letter p {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    line-height: 2;
+    color: #795b62;
+    margin-bottom: 17px;
+}
+
+.letter .signature {
+    font-family: 'Great Vibes', cursive;
+    font-size: 32px;
+    color: var(--deep);
+    text-align: right;
+    margin-top: 25px;
+}
+
+.letter .letter-date {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #b18a96;
+    margin-bottom: 30px;
+}
+
+/* Final screen */
+
+.final-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(45px, 9vw, 65px);
+    color: var(--deep);
+    margin: 20px 0;
+}
+
+.final-heart {
+    font-size: 85px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.music-btn {
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    z-index: 20;
+    border: 1px solid #e9c0ce;
+    border-radius: 50px;
+    padding: 10px 15px;
+    background: #fff9;
+    color: var(--deep);
+    font-size: 12px;
+}
+
+.footer {
+    font-size: 10px;
+    color: #bd929f;
+    margin-top: 28px;
+}
+
+@media(max-width: 480px) {
+    .card { padding: 35px 20px; }
+    .letter { padding: 30px 22px; }
+    .letter p { font-size: 14px; }
+    .game-area { height: 270px; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop preload="auto">
+    <source src="./falling%20in%20love.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+    ♫ Music: Off
+</button>
+
+<!-- WELCOME SCREEN -->
+
+<section class="screen active" id="welcome">
+    <div class="card">
+        <div class="small-heading">A little surprise for someone special</div>
+
+        <div class="heart-icon">💗</div>
+
+        <h1 class="main-title">Our Beginning</h1>
+
+        <p class="subtitle">
+            Every beautiful story has a beginning...<br>
+            And ours started with a simple conversation which was hi I am also a Chaiholic.
+        </p>
+
+        <div class="date">
+            DECEMBER 21 ♡ 
+        </div>
+
+        <p class="subtitle">
+            One year of knowing you, laughing with you,<br>
+            and being grateful that our paths crossed.
+        </p>
+
+        <button class="primary-btn" onclick="startGame()">
+            Open Your Surprise ♡
+        </button>
+
+        <div class="footer">MADE WITH LOVE, JUST FOR YOU</div>
+    </div>
+</section>
+
+
+<!-- GAME SCREEN -->
+
+<section class="screen" id="game">
+    <div class="card">
+        <div class="small-heading">A tiny little game</div>
+
+        <h2 class="game-title">Catch My Love! 💕</h2>
+
+        <p class="subtitle">
+            Before you read your letter,<br>
+            catch 10 little hearts for me!
+        </p>
+
+        <div class="score">
+            Hearts collected: <span id="score">0</span> / 10
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <div class="game-area" id="gameArea">
+        </div>
+
+        <p class="subtitle" style="font-size:12px">
+            Tap the hearts before they disappear! ♡
+        </p>
+
+        <button class="primary-btn hidden" id="gameDone" onclick="showEnvelope()">
+            You Did It! Open Your Letter 💌
+        </button>
+    </div>
+</section>
+
+
+<!-- ENVELOPE SCREEN -->
+
+<section class="screen" id="envelopeScreen">
+    <div class="card" id="envelopeCard">
+
+        <div class="small-heading">Something from my heart</div>
+
+        <h2 class="game-title">A letter just for you</h2>
+
+        <p class="subtitle">
+            There are some feelings that words<br>
+            can never fully explain...
+        </p>
+
+        <div class="envelope-wrapper" onclick="openLetter()">
+            <div class="envelope" id="envelope">
+                <div class="envelope-back"></div>
+            </div>
+        </div>
+
+        <p class="subtitle" id="envelopeHint">
+            Tap the envelope to open it 💗
+        </p>
+
+        <div class="footer">A LITTLE PIECE OF MY HEART</div>
+
+    </div>
+</section>
+
+
+<!-- LETTER SCREEN -->
+
+<section class="screen" id="letterScreen">
+
+    <div class="letter" id="loveLetter">
+
+        <div class="letter-date">
+            DECEMBER 21, 2026
+        </div>
+
+        <h2>My Pumturii, ❤️</h2>
+
+        <p>
+            Mero, Sanu. 💗
+        </p>
+
+        <p>
+            Do you know what makes December 21 so special to me?
+            It's not just another date on the calendar. It's the
+            day our little story began. The day we first started
+            talking, without knowing how much that simple
+            conversation would eventually mean to us. From I am also a 
+            chaiholic to we would do anything for each other, for our love
+            for both of our inner child to keep safe together. 
+        </p>
+
+        <p>
+            One year ago, on December 21, 2025, we were just two
+            people getting to know each other through Tinder. We had no idea
+            where those conversations would lead, how many smiles
+            they would bring, or how someone could slowly become
+            such a beautiful part of our lives.
+        </p>
+
+        <p>
+            Looking back, I feel so grateful that we started
+            talking that day. Something that might have seemed
+            ordinary at first became one of the sweetest beginnings
+            of my life. I never knew that a simple hello could
+            eventually mean so much to my heart.
+        </p>
+
+        <p>
+            I love how we have created our own little world through
+            conversations, silly moments, laughter, care, and all
+            those little things that make us who we are together.
+            Even the smallest moments with you have a way of
+            becoming special to me.
+        </p>
+
+        <p>
+            I don't know what the future has planned for us, but
+            one thing I know is that I want to keep making beautiful
+            memories with you. I want more conversations, more
+            laughter, more adventures, more silly arguments that
+            end in smiles, and countless more December 21's together.
+        </p>
+
+        <p>
+            Thank you for being you. Thank you for entering my life.
+            And most importantly, thank you for making that
+            December 21, 2025, the beginning of something I will
+            always cherish. Thank you for being the funniest and making me 
+            smile. Thank you for always making me to do more than what I do,
+            to push my potential. Thank you for always motivating me and opening my 
+            eyes always. Thank you for removing negative and worst peoples from my 
+            life Sanu and bringing genuine people around me and us baba. I have experienced 
+            many new things with you like going to new places, eating new foods, new fashions, 
+            new style, new memorable and hot experiences and above it all when we are together 
+            we both are just so madly in love with eachother and it will always be like that sanu.
+            Many people try to copy us but we are unique in our own way and that is the reason 
+            why we are many steps above all. It was my destiny to meet you on December 21 
+            through Tinder and I will always be grateful that life gave me you as the best 
+            reward and oh how much I get emotional when I express my love to you babi because 
+            I think that you deserve evrything mero sanu and I will love you until my last breath 
+            beacuse for me breathing and existing means loving you and when I die I will die peacefully 
+            because I know that my love of my life is always you babi and I had promised you to be by 
+            your side no matter what and I sill am by your side and forever will be mero sanu.
+            Seasons change people change but my love for you will never change, It will grow even 
+            more and it will blossom an the result will be us being happy, healthy, sucessfull and at peace baba. 
+            Timi mero life ma aye dekhi mero sabai ramro bhako cha but above all timi aunu nai mero 
+            life ma good luck hunu ho baba kinaki timi mero LAXMI ho sanu malai dukha sukha parda ko 
+            sahara ho baba mero jawani dekhi budeshkal ko antim yatra samma ko sahara hau timi ani ma 
+            afu lai ekdam bhagyamani manda chu baba timi ma sanga bhayera Sanu. Timi mero jiwan ko thulo 
+            upahar hau jun maile barsau bhawan lai pray gerara tapasya garera payeko chu ra hamesha ma shiva ji 
+            lai thankful chu Sanu mero life ko ekdam lowest ra darkest part ma malai timi sanga bhetaidinu bhayo. 
+            Jaile auta kura yaad rakha mero Sanu aru kasaile kunai bela saath na dela ta kasaile badhyeta vayera saath 
+            na dina sakla tara jaile timro Jiwan sathi timro saath ma hune cha chaye jati garo afthyaro bahye pani ma chu 
+            mero Sanu timro lagi ani timi chau mero lagi baba. Ma timro matra ho sanu yo juni ra harek juni 
+            vari ko lagi baba feri janmiye vane timro hunchu navaye timlai kurera baschu Sanu tara Yo Shreyash Pokharel (Kalu) le 
+            Dipisha Kunwar (Kalu ko Sanu) lai nai maya garne cha.   
+        </p>
+
+        <p>
+            If I could go back to that day, I would still choose
+            to start that conversation with you, a thousand times
+            over. Because if it leads me to you, it's always worth it.
+        </p>
+
+        <p>
+            Happy one year of our little beginning, my love.
+            Here's to our story, and to all the beautiful chapters
+            we have yet to write together. ❤️
+        </p>
+
+        <h2 style="font-size:34px; margin-top:30px;">
+            I love you, always. ♡
+        </h2>
+
+        <div class="signature">
+            Yours, forever and always ❤️
+        </div>
+
+        <div style="text-align:center; margin-top:35px;">
+            <button class="primary-btn" onclick="showFinal()">
+                One Last Surprise ♡
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL SCREEN -->
+
+<section class="screen" id="finalScreen">
+    <div class="card">
+
+        <div class="small-heading">And one last thing...</div>
+
+        <div class="final-heart">💞</div>
+
+        <h1 class="final-title">You Are My Favourite Hello</h1>
+
+        <p class="subtitle">
+            Out of all the conversations in the world,<br>
+            I'm glad ours happened.
+        </p>
+
+        <h2 class="game-title" style="margin-top:30px;">
+            365 Days of Our Beginning
+        </h2>
+
+        <p class="subtitle">
+            December 21, 2025 — December 21, 2026
+        </p>
+
+        <p style="margin-top:25px; color:#bd718b;">
+            Here's to a lifetime of saying<br>
+            "I'm so glad we met." ❤️
+        </p>
+
+        <button class="primary-btn" onclick="celebrate()">
+            Send Me a Million Hearts 💗
+        </button>
+
+        <div class="footer">ENDLESS LOVE. ENDLESS US.</div>
+    </div>
+</section>
+
+
+<script>
+
+// Floating hearts and sparkles
+
+const decorations = ["♡", "💕", "✨", "🌸", "💗"];
+
+function createDecoration() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.innerHTML = decorations[
+        Math.floor(Math.random() * decorations.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (14 + Math.random() * 20) + "px";
+    item.style.animationDuration = (7 + Math.random() * 8) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 15000);
+}
+
+setInterval(createDecoration, 650);
+
+
+// Screen navigation
+
+function changeScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+
+// Game
+
+let score = 0;
+let gameFinished = false;
+let gameInterval = null;
+
+// Start music and begin the surprise
+
+async function startGame() {
+
+    const music = document.getElementById("music");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // Start background music
+    try {
+        music.volume = 0.4;
+        await music.play();
+
+        musicBtn.innerHTML = "♫ Music: On";
+
+    } catch (error) {
+
+        console.log("Music could not start:", error);
+        musicBtn.innerHTML = "♫ Try Music Again";
+
+    }
+
+    // Reset game
+    score = 0;
+    gameFinished = false;
+
+    document.getElementById("score").innerText = score;
+    document.getElementById("progress").style.width = "0%";
+    document.getElementById("gameDone").classList.add("hidden");
+    document.getElementById("gameArea").innerHTML = "";
+
+    changeScreen("game");
+
+    clearInterval(gameInterval);
+
+    gameInterval = setInterval(createGameHeart, 650);
+}
+function createGameHeart() {
+    if (gameFinished || score >= 10) return;
+
+    const area = document.getElementById("gameArea");
+    const heart = document.createElement("button");
+
+    heart.className = "game-heart";
+    heart.innerHTML = ["💗", "💖", "💕", "💓"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = (Math.random() * 80 + 5) + "%";
+    heart.style.top = (Math.random() * 75 + 5) + "%";
+
+    heart.onclick = function() {
+        if (gameFinished) return;
+
+        score++;
+
+        document.getElementById("score").innerText = score;
+        document.getElementById("progress").style.width =
+            (score * 10) + "%";
+
+        heart.remove();
+
+        if (score >= 10) {
+            gameFinished = true;
+            clearInterval(gameInterval);
+
+            area.innerHTML = "💗💗💗💗💗<br><br>ALL MY LOVE IS YOURS! 💕";
+
+            document.getElementById("gameDone")
+                .classList.remove("hidden");
+        }
+    };
+
+    area.appendChild(heart);
+
+    setTimeout(() => {
+        if (heart.parentNode) heart.remove();
+    }, 1800);
+}
+
+
+// Envelope
+
+function showEnvelope() {
+    changeScreen("envelopeScreen");
+}
+
+function openLetter() {
+    const envelope = document.getElementById("envelope");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+
+    document.getElementById("envelopeHint").innerText =
+        "Your letter is opening... ❤️";
+
+    setTimeout(() => {
+        changeScreen("letterScreen");
+
+        document.getElementById("loveLetter")
+            .classList.add("show");
+
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }, 1000);
+}
+
+
+// Final surprise
+
+function showFinal() {
+    changeScreen("finalScreen");
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+
+// Celebration
+
+function celebrate() {
+    for (let i = 0; i < 65; i++) {
+        setTimeout(createDecoration, i * 45);
+    }
+
+    document.querySelector(".final-title").innerText =
+        "I Choose You, Always! ❤️";
+
+    document.querySelector(".final-heart").innerText =
+        "💖💗💞💕💗";
+}
+
+
+// Background music controls
+// Music starts after the visitor clicks the welcome button.
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+function updateMusicButton() {
+    musicBtn.innerHTML = music.paused ? "♫ Music: Off" : "♫ Music: On";
+}
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            music.volume = 0.4;
+            await music.play();
+            updateMusicButton();
+        } catch (error) {
+            console.error("Music playback failed:", error);
+            musicBtn.innerHTML = "♫ Try Again";
+            alert("The music could not play. Make sure 'falling in love.mp3' is in the same folder as this HTML file.");
+        }
+    } else {
+        music.pause();
+        updateMusicButton();
+    }
+}
+
+music.addEventListener("play", updateMusicButton);
+music.addEventListener("pause", updateMusicButton);
+music.addEventListener("ended", updateMusicButton);
+
+</script>
+
+</body>
+</html>
